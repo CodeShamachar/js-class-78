@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>আইডি কার্ড জেনারেটর</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS ফাইল -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- বাম পাশে ফর্ম -->
+      <div class="form-section">
+        <h2>📝 তথ্য দিন</h2>
+
+        <div class="form-group">
+          <label>প্রতিষ্ঠানের নাম</label>
+          <input
+            type="text"
+            id="orgName"
+            value="উত্তরা মডেল স্কুল"
+            oninput="updateCard()"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>ছাত্র-ছাত্রীর নামঃ</label>
+          <input
+            type="text"
+            id="studentName"
+            placeholder="নাম লিখুন"
+            oninput="updateCard()"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>শ্রেণিঃ</label>
+          <input
+            type="text"
+            id="className"
+            placeholder="যেমন: ১০"
+            oninput="updateCard()"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>রোলঃ</label>
+          <input
+            type="text"
+            id="rollNumber"
+            placeholder="যেমন: ১৫"
+            oninput="updateCard()"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>ফোন নম্বরঃ</label>
+          <input
+            type="text"
+            id="phoneNumber"
+            placeholder="017XXXXXXXX"
+            oninput="updateCard()"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>ছবি আপলোড</label>
+          <input
+            type="file"
+            id="photoInput"
+            accept="image/*"
+            onchange="uploadPhoto()"
+          />
+        </div>
+
+        <button class="download-btn" onclick="downloadCard()">
+          💾 ডাউনলোড করুন
+        </button>
+      </div>
+
+      <!-- ডান পাশে প্রিভিউ -->
+      <div class="preview-section">
+        <h2>👁️ প্রিভিউ</h2>
+
+        <div class="id-card" id="idCard">
+          <div class="card-header">
+            <h1 id="cardOrgName">উত্তরা মডেল স্কুল</h1>
+          </div>
+
+          <div class="card-photo" id="cardPhoto">
+            <span></span>
+          </div>
+
+          <h2 class="card-name" id="cardName">ছাত্র-ছাত্রীর নাম</h2>
+          <p class="card-class" id="cardClass">ক্লাস / শ্রেনি</p>
+
+          <div class="card-info">
+            <p><strong>রোল:</strong> <span id="cardRoll">-</span></p>
+            <p><strong>ফোন:</strong> <span id="cardPhone">-</span></p>
+          </div>
+
+          <div class="card-footer">
+            <p>বিদ্যালয় কর্তৃপক্ষ</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- html2canvas লাইব্রেরি -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <!-- JavaScript ফাইল -->
+    <script src="script.js"></script>
+  </body>
+</html>
